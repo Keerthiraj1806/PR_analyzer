@@ -1,0 +1,8 @@
+name: "pr-oracle-reviewer"
+version: "1.0.0"
+description: "A rapid prototyping agent to analyze pull request diffs"
+provider: "groq"
+model: "llama-3.3-70b-versatile" # Highly performant and fast model available on Groq
+memory_path: "./memory"
+frameworks:
+  - "openai" # Groq uses an OpenAI-compatible API format under the hood
