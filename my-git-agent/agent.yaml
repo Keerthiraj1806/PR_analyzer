@@ -1,8 +1,18 @@
-name: "pr-oracle-reviewer"
-version: "1.0.0"
-description: "A rapid prototyping agent to analyze pull request diffs"
-provider: "groq"
-model: "llama-3.3-70b-versatile" # Highly performant and fast model available on Groq
-memory_path: "./memory"
-frameworks:
-  - "openai" # Groq uses an OpenAI-compatible API format under the hood
+name: "pr-oracle"
+version: "2.0.0"
+description: "A framework-agnostic GitOps automated pull request auditing agent"
+model: "llama-3.3-70b-versatile"
+temperature: 0.1
+
+# GitAgent File Mappings
+assets:
+  persona: "SOUL.md"
+  guardrails: "RULES.md"
+  memory_dir: "memory"
+  skills_dir: "skills"
+
+# Capabilities registered directly to the agent runtime execution loop
+skills:
+  - name: "generate_summary"
+    script: "generate_summary.py"
+    description: "Appends extra static metrics to the LLM audit block before saving"
